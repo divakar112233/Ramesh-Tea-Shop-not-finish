@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramesh Tea Stall | Every Sip, A Little Happiness</title>
+  <meta name="description" content="Ramesh Tea Stall, Gandhi Street, Coimbatore. Fresh tea, filter coffee, masala tea, bun butter and medu vada. 100% vegetarian." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== Design tokens (from Figma) ===== */
+    :root {
+      --cream: #f8f3eb;
+      --sand: #eadcc9;
+      --white: #ffffff;
+      --ink: #2b1b14;
+      --text: #56423a;
+      --gold: #ddaa55;
+      --brown: #7e5702;
+      --border: #ddc1b5;
+      --green: #168a41;
+      --red: #ba1a1a;
+      --radius-lg: 32px;
+      --radius-md: 24px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      --font-heading: "Playfair Display", Georgia, serif;
+      --font-body: "Poppins", "Segoe UI", Arial, sans-serif;
+    }
+
+    /* ===== Reset & base ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--cream);
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: var(--font-heading); color: var(--ink); margin: 0; line-height: 1.2; }
+    p { margin: 0; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+
+    /* Photo box: falls back to a warm gradient if the image file is missing */
+    .photo {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eadcc9 0%, #c9a77c 100%);
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.25px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-dark { background: var(--ink); color: var(--white); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .section-title { font-size: 40px; font-weight: 700; letter-spacing: -0.25px; }
+    .section-intro { font-size: 17px; line-height: 28px; }
+    .icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ===== Navigation ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 243, 235, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .brand-name { font-family: var(--font-heading); font-weight: 700; font-size: 20px; color: var(--ink); line-height: 1.1; }
+    .brand-tag { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--brown); }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      position: relative;
+      padding: 6px 0;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    .nav-cta { padding: 10px 20px; font-size: 14px; }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      width: 44px; height: 44px;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 22px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== Hero ===== */
+    .hero { background: var(--cream); padding: 80px 0; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-content { display: flex; flex-direction: column; gap: 24px; }
+    .hero-badge { background: var(--sand); color: var(--ink); }
+    .hero h1 { font-size: 56px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.15; }
+    .hero-text { font-size: 17px; line-height: 28px; max-width: 560px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+    .highlight { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink); }
+    .hero-photo {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ===== About ===== */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-photo {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    }
+    .about-text { display: flex; flex-direction: column; gap: 16px; }
+    .about-text h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.25px; }
+    .about-text p { font-size: 17px; line-height: 28px; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--brown);
+      letter-spacing: 0.25px;
+    }
+    .text-link:hover { text-decoration: underline; }
+
+    /* ===== Menu ===== */
+    .menu { background: var(--cream); }
+    .menu-header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 48px; }
+    .menu-header .pill { background: var(--green); color: #080808; }
+    .menu-header .section-intro { max-width: 600px; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .menu-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .menu-card .photo { aspect-ratio: 4 / 3; background: var(--sand); }
+    .menu-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .menu-title h3 { font-size: 22px; font-weight: 600; }
+    .menu-price { font-weight: 700; font-size: 18px; color: var(--brown); white-space: nowrap; }
+    .menu-desc { font-size: 15px; line-height: 24px; }
+
+    /* ===== Promo banner ===== */
+    .promo {
+      position: relative;
+      background: var(--ink);
+      color: var(--white);
+      padding: 80px 0;
+      overflow: hidden;
+    }
+    .promo-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.35;
+    }
+    .promo-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .promo-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+    .promo h2 { color: var(--white); font-size: 40px; font-weight: 700; letter-spacing: -0.25px; }
+    .promo p { color: var(--sand); font-size: 17px; line-height: 28px; }
+
+    /* ===== Opening hours ===== */
+    .hours { background: var(--white); }
+    .hours-wrap { max-width: 672px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+    .hours h2 { text-align: center; font-size: 40px; font-weight: 700; letter-spacing: -0.25px; }
+    .hours-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 33px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hours-row.with-divider { padding-bottom: 25px; border-bottom: 1px solid var(--border); }
+    .hours-day { display: flex; align-items: center; gap: 16px; }
+    .hours-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--sand);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .hours-icon svg { width: 24px; height: 24px; }
+    .hours-day h3 { font-size: 22px; font-weight: 600; }
+    .hours-day small { font-size: 15px; display: block; line-height: 24px; }
+    .hours-times { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+    .hours-times span { color: var(--ink); font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .closed-badge {
+      background: var(--red);
+      color: var(--white);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .open-badge {
+      background: var(--green);
+      color: var(--white);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== WhatsApp order section ===== */
+    .whatsapp-order { background: var(--sand); }
+    .order-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 49px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .order-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .order-icon svg { width: 32px; height: 32px; fill: var(--white); }
+    .order-card h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.25px; }
+    .order-card p { font-size: 17px; line-height: 28px; max-width: 640px; }
+
+    /* ===== Contact ===== */
+    .contact { background: var(--cream); }
+    .contact-header { text-align: center; margin-bottom: 48px; }
+    .contact-header h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.25px; }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--sand);
+      display: grid;
+      place-items: center;
+    }
+    .contact-icon svg { width: 24px; height: 24px; fill: var(--ink); }
+    .contact-card h3 { font-size: 22px; font-weight: 600; }
+    .contact-card p { font-size: 15px; line-height: 24px; word-break: break-word; }
+    .contact-card .text-link { margin-top: auto; }
+
+    .map-area {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-info {
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      justify-content: space-between;
+    }
+    .map-info .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--brown); }
+    .map-info h3 { font-size: 22px; font-weight: 600; margin-top: 8px; }
+    .map-info p { font-size: 15px; line-height: 24px; margin-top: 8px; }
+    .map-visual {
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(248,243,235,0.75), rgba(248,243,235,0.75)),
+        repeating-linear-gradient(0deg, #d9c4a8 0 1px, transparent 1px 36px),
+        repeating-linear-gradient(90deg, #d9c4a8 0 1px, transparent 1px 36px),
+        #f3e9da;
+    }
+    .map-pin {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      box-shadow: var(--shadow-md);
+    }
+    .map-pin svg { width: 28px; height: 28px; fill: var(--gold); }
+    .map-visual h4 { font-family: var(--font-heading); font-size: 22px; color: var(--ink); }
+    .map-visual p { font-size: 15px; }
+
+    /* ===== Enquiry form ===== */
+    .enquiry {
+      margin-top: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .enquiry h3 { font-size: 28px; font-weight: 700; text-align: center; }
+    .enquiry > p { text-align: center; margin: 8px 0 28px; font-size: 15px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-weight: 600; font-size: 14px; color: var(--ink); }
+    .field input {
+      font-family: var(--font-body);
+      font-size: 15px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .field input:focus { border-color: var(--gold); background: var(--white); }
+    .field input.invalid { border-color: var(--red); }
+    .field-error { font-size: 13px; color: var(--red); min-height: 18px; }
+    .form-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+    .form-status {
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 24px;
+      text-align: center;
+    }
+    .form-status.success { color: var(--green); }
+    .form-status.error { color: var(--red); }
+
+    /* ===== Footer ===== */
+    .footer { background: var(--ink); color: var(--sand); padding: 64px 0 24px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+      gap: 48px;
+    }
+    .footer h4 { color: var(--white); font-family: var(--font-heading); font-size: 20px; margin-bottom: 16px; }
+    .footer p, .footer li { font-size: 15px; line-height: 26px; }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .footer a:hover { color: var(--gold); }
+    .footer-brand .brand-name { color: var(--white); }
+    .footer-brand .brand-tag { color: var(--gold); }
+    .footer-bottom {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(234, 220, 201, 0.2);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* ===== Floating WhatsApp ===== */
+    .whatsapp-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 200;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease;
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: var(--white); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .hero h1 { font-size: 48px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-cards { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      section { padding: 64px 0; }
+      .hero { padding: 56px 0; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero h1 { font-size: 40px; }
+      .section-title, .about-text h2, .hours h2, .order-card h2, .contact-header h2, .promo h2 { font-size: 32px; }
+      .map-area { grid-template-columns: 1fr; }
+      .map-info { border-right: none; border-bottom: 1px solid var(--border); }
+      .form-grid { grid-template-columns: 1fr; }
+      .enquiry { padding: 28px; }
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .navbar.open .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 76px; left: 0; right: 0;
+        background: var(--cream);
+        padding: 24px;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+      .navbar.open .nav-cta {
+        display: inline-flex;
+        position: absolute;
+        top: calc(76px + 260px);
+        left: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .hero h1 { font-size: 34px; }
+      .hero-ctas .btn { width: 100%; }
+      .menu-grid, .contact-cards { grid-template-columns: 1fr; }
+      .hours-card { padding: 22px; }
+      .hours-row { flex-direction: column; align-items: flex-start; }
+      .hours-times { align-items: flex-start; }
+      .order-card { padding: 32px 24px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .btn { white-space: normal; }
+      .brand-tag { display: none; }
+      .whatsapp-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Ramesh Tea Stall home">
+        <span class="brand-logo" aria-hidden="true">R</span>
+        <span>
+          <span class="brand-name" style="display:block;">Ramesh Tea Stall</span>
+          <span class="brand-tag" style="display:block;">Coimbatore</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#menu" class="nav-link">Menu</a></li>
+          <li><a href="#timings" class="nav-link">Timings</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#" class="btn btn-green nav-cta whatsapp-order-link" data-whatsapp>Order on WhatsApp</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill hero-badge">Freshly Brewed &bull; Served With Love</span>
+          <h1>Every Sip, A<br />Little Happiness.</h1>
+          <p class="hero-text">Enjoy freshly prepared tea, delicious coffee and tasty snacks at Ramesh Tea Stall. Your everyday tea break starts here!</p>
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-gold">Explore Our Menu</a>
+            <a href="#" class="btn btn-outline" data-whatsapp>
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.24-8.25 8.24z"/></svg>
+              Order on WhatsApp
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <span class="highlight"><svg class="icon" viewBox="0 0 24 24" fill="#7e5702" aria-hidden="true"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>Fresh &amp; Hot</span>
+            <span class="highlight"><svg class="icon" viewBox="0 0 24 24" fill="#7e5702" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Affordable Prices</span>
+            <span class="highlight"><svg class="icon" viewBox="0 0 24 24" fill="#168a41" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>100% Vegetarian</span>
+          </div>
+        </div>
+
+        <div class="photo hero-photo">
+          <img src="assets/hero-chai.jpg" alt="Steaming hot Indian chai served in traditional glass cups" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="photo about-photo">
+          <img src="assets/about-tea-pour.jpg" alt="Freshly brewed Indian tea being poured into a glass with rising steam" onerror="this.style.display='none'" />
+        </div>
+        <div class="about-text">
+          <h2>A Small Tea Stall, A<br />Big Cup of Happiness.</h2>
+          <p>Welcome to Ramesh Tea Stall, your friendly place to enjoy refreshing tea, delicious coffee and tasty vegetarian snacks.</p>
+          <p>Whether it's your morning refreshment or evening tea break, we are here to serve you something fresh and satisfying.</p>
+          <a href="#menu" class="text-link">See Today's Fresh Menu
+            <svg class="icon" viewBox="0 0 24 24" fill="#7e5702" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Menu ===== -->
+    <section class="menu" id="menu">
+      <div class="container">
+        <div class="menu-header">
+          <span class="pill">&#127807; 100% Vegetarian</span>
+          <h2 class="section-title">Freshly Prepared. Perfectly Served.</h2>
+          <p class="section-intro">Simple favourites, freshly made and served hot every day.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="photo"><img src="assets/menu-tea.jpg" alt="Strong and hot Indian tea in a glass cup" onerror="this.style.display='none'" /></div>
+            <div class="menu-body">
+              <div class="menu-title"><h3>Tea</h3><span class="menu-price">&#8377;10</span></div>
+              <p class="menu-desc">Strong &amp; hot.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="photo"><img src="assets/menu-coffee.jpg" alt="South Indian filter coffee in steel davara and tumbler" onerror="this.style.display='none'" /></div>
+            <div class="menu-body">
+              <div class="menu-title"><h3>Coffee</h3><span class="menu-price">&#8377;15</span></div>
+              <p class="menu-desc">Filter style.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="photo"><img src="assets/menu-masala-tea.jpg" alt="Masala tea with fresh ginger and green cardamom" onerror="this.style.display='none'" /></div>
+            <div class="menu-body">
+              <div class="menu-title"><h3>Masala Tea</h3><span class="menu-price">&#8377;15</span></div>
+              <p class="menu-desc">With ginger &amp; cardamom.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="photo"><img src="assets/menu-bun-butter.jpg" alt="Soft and warm bakery bun butter" onerror="this.style.display='none'" /></div>
+            <div class="menu-body">
+              <div class="menu-title"><h3>Bun Butter</h3><span class="menu-price">&#8377;20</span></div>
+              <p class="menu-desc">Soft &amp; warm.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="photo"><img src="assets/menu-vada.jpg" alt="Crispy golden-brown South Indian medu vada" onerror="this.style.display='none'" /></div>
+            <div class="menu-body">
+              <div class="menu-title"><h3>Vada</h3><span class="menu-price">&#8377;10</span></div>
+              <p class="menu-desc">Crispy medu vada.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Promotional banner ===== -->
+    <section class="promo" aria-labelledby="promoTitle">
+      <div class="promo-bg" aria-hidden="true">
+        <img src="assets/promo-chai.jpg" alt="" onerror="this.parentElement.style.display='none'" />
+      </div>
+      <div class="container promo-content">
+        <h2 id="promoTitle">Take a Break. Have Some Chai!</h2>
+        <p>Good tea, tasty snacks and affordable prices. Visit Ramesh Tea Stall today!</p>
+        <a href="#" class="btn btn-gold" data-whatsapp>Order Your Tea Now</a>
+      </div>
+    </section>
+
+    <!-- ===== Opening hours ===== -->
+    <section class="hours" id="timings">
+      <div class="container hours-wrap">
+        <h2>Visit Us During Our Tea Time.</h2>
+
+        <div class="hours-card">
+          <div class="hours-row with-divider">
+            <div class="hours-day">
+              <span class="hours-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#2b1b14"><path d="M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0-4a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1z"/></svg>
+              </span>
+              <div>
+                <h3>Monday&ndash;Saturday</h3>
+                <small>Open morning &amp; evening</small>
+              </div>
+            </div>
+            <div class="hours-times">
+              <span>&#9728;&#65039; Morning: 6:00 AM &ndash; 11:00 AM</span>
+              <span>&#127769; Evening: 4:00 PM &ndash; 10:00 PM</span>
+            </div>
+          </div>
+
+          <div class="hours-row">
+            <div class="hours-day">
+              <span class="hours-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#2b1b14"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 11H7v-2h10v2z"/></svg>
+              </span>
+              <div>
+                <h3>Sunday</h3>
+                <small>Weekly holiday</small>
+              </div>
+            </div>
+            <span class="closed-badge">CLOSED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WhatsApp ordering ===== -->
+    <section class="whatsapp-order" id="order">
+      <div class="container">
+        <div class="order-card">
+          <span class="order-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2z"/></svg>
+          </span>
+          <h2>Your Favourite Tea Is Just a Message Away!</h2>
+          <p>Want to order tea, coffee or snacks? Contact Ramesh directly through WhatsApp.</p>
+          <a href="#" class="btn btn-green" data-whatsapp>Order on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-header">
+          <h2>Come Say Hello!</h2>
+        </div>
+
+        <div class="contact-cards">
+          <article class="contact-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            </span>
+            <h3>Address</h3>
+            <p>12, Gandhi Street, Coimbatore &ndash; 641001</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=12+Gandhi+Street+Coimbatore+641001" target="_blank" rel="noopener" class="text-link">Get Directions &rarr;</a>
+          </article>
+
+          <article class="contact-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </span>
+            <h3>Email</h3>
+            <p>ramesh.teastall@gmail.com</p>
+            <a href="mailto:ramesh.teastall@gmail.com" class="text-link">Send an Email &rarr;</a>
+          </article>
+
+          <article class="contact-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+            </span>
+            <h3>WhatsApp</h3>
+            <p>+91 XXXXX XXXXX</p>
+            <a href="#" class="text-link" data-whatsapp>Message on WhatsApp &rarr;</a>
+          </article>
+        </div>
+
+        <div class="map-area">
+          <div class="map-info">
+            <div>
+              <span class="eyebrow">Find us here</span>
+              <h3>Ramesh Tea Stall</h3>
+              <p>12, Gandhi Street, Coimbatore &ndash; 641001</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=12+Gandhi+Street+Coimbatore+641001" target="_blank" rel="noopener" class="btn btn-dark">Open in Google Maps</a>
+          </div>
+          <div class="map-visual">
+            <div>
+              <div class="map-pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <h4>Gandhi Street, Coimbatore</h4>
+              <p>12, Gandhi Street, Coimbatore &ndash; 641001</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enquiry form: Name, Email, Phone only -->
+        <div class="enquiry">
+          <h3>Send Us an Enquiry</h3>
+          <p>Leave your details and we will get back to you.</p>
+
+          <form id="enquiryForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
+                <span class="field-error" id="nameError"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                <span class="field-error" id="emailError"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required />
+                <span class="field-error" id="phoneError"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-dark" id="submitBtn">Submit Enquiry</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <span class="brand-logo" aria-hidden="true" style="background:var(--gold);color:var(--ink);">R</span>
+            <span>
+              <span class="brand-name" style="display:block;">Ramesh Tea Stall</span>
+              <span class="brand-tag" style="display:block;">Every Sip, A Little Happiness</span>
+            </span>
+          </a>
+          <p style="margin-top:16px;">Freshly prepared tea, coffee and tasty vegetarian snacks in Coimbatore.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#timings">Timings</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>12, Gandhi Street, Coimbatore &ndash; 641001</li>
+            <li><a href="mailto:ramesh.teastall@gmail.com">ramesh.teastall@gmail.com</a></li>
+            <li><a href="#" data-whatsapp>WhatsApp: +91 XXXXX XXXXX</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; <span id="year">2026</span> Ramesh Tea Stall. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="#" class="whatsapp-float" data-whatsapp aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2z"/></svg>
+  </a>
+
+  <script>
+    /* ===== Configuration (edit these) ===== */
+    const CONFIG = {
+      // Deployed Google Apps Script Web App URL (enquiry form -> Google Sheets)
+      SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyCOC-5P3IXzkMfp-jU0UUUMjP_DgjOH2GKcUjdXBkPvaXOH4_h4N2GYe6VCJo4o3nL_A/exec",
+
+      // WhatsApp number in international format, no spaces or +. Replace when verified.
+      WHATSAPP_NUMBER: "91XXXXXXXXXX",
+
+      // Pre-filled WhatsApp order message
+      WHATSAPP_MESSAGE: "Vanakkam, naan order pannanum:"
+    };
+
+    /* ===== Helpers ===== */
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => document.querySelectorAll(selector);
+
+    /* ===== Footer year ===== */
+    $("#year").textContent = new Date().getFullYear();
+
+    /* ===== Sticky nav: active link highlight ===== */
+    const sections = ["home", "about", "menu", "timings", "contact"].map((id) => document.getElementById(id));
+    const navLinks = $$(".nav-link");
+
+    function setActiveLink() {
+      const offset = 120;
+      let current = "home";
+      sections.forEach((section) => {
+        if (section && section.getBoundingClientRect().top - offset <= 0) {
+          current = section.id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    }
+    window.addEventListener("scroll", setActiveLink, { passive: true });
+    setActiveLink();
+
+    /* ===== Mobile menu ===== */
+    const navbar = $("#navbar");
+    const menuToggle = $("#menuToggle");
+
+    function closeMenu() {
+      navbar.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navbar.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+    // Close the mobile menu after choosing a link
+    $$(".nav-links a").forEach((link) => link.addEventListener("click", closeMenu));
+
+    /* ===== WhatsApp links (separate from the enquiry form) ===== */
+    function buildWhatsAppUrl() {
+      const message = encodeURIComponent(CONFIG.WHATSAPP_MESSAGE);
+      return "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + message;
+    }
+
+    $$("[data-whatsapp]").forEach((element) => {
+      element.setAttribute("href", buildWhatsAppUrl());
+      element.setAttribute("target", "_blank");
+      element.setAttribute("rel", "noopener");
+    });
+
+    /* ===== Enquiry form validation ===== */
+    const form = $("#enquiryForm");
+    const nameInput = $("#name");
+    const emailInput = $("#email");
+    const phoneInput = $("#phone");
+    const submitBtn = $("#submitBtn");
+    const formStatus = $("#formStatus");
+
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const PHONE_PATTERN = /^\+?[0-9\s-]{10,15}$/;
+
+    function setFieldError(input, errorId, message) {
+      const errorEl = document.getElementById(errorId);
+      input.classList.toggle("invalid", Boolean(message));
+      input.setAttribute("aria-invalid", String(Boolean(message)));
+      errorEl.textContent = message || "";
+    }
+
+    function validateForm() {
+      let valid = true;
+
+      const name = nameInput.value.trim();
+      if (name.length < 2) {
+        setFieldError(nameInput, "nameError", "Please enter your name.");
+        valid = false;
+      } else {
+        setFieldError(nameInput, "nameError", "");
+      }
+
+      const email = emailInput.value.trim();
+      if (!EMAIL_PATTERN.test(email)) {
+        setFieldError(emailInput, "emailError", "Please enter a valid email address.");
+        valid = false;
+      } else {
+        setFieldError(emailInput, "emailError", "");
+      }
+
+      const phone = phoneInput.value.trim();
+      if (!PHONE_PATTERN.test(phone)) {
+        setFieldError(phoneInput, "phoneError", "Please enter a valid phone number.");
+        valid = false;
+      } else {
+        setFieldError(phoneInput, "phoneError", "");
+      }
+
+      return valid;
+    }
+
+    [nameInput, emailInput, phoneInput].forEach((input) => {
+      input.addEventListener("input", () => {
+        if (input.classList.contains("invalid")) validateForm();
+      });
+    });
+
+    /* ===== Status messages ===== */
+    function setStatus(message, type) {
+      formStatus.textContent = message;
+      formStatus.className = "form-status" + (type ? " " + type : "");
+    }
+
+    function showSuccess() {
+      setStatus("Thank you! Your details have been sent. We will contact you soon.", "success");
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Enquiry";
+    }
+
+    function showError() {
+      setStatus("Sorry, something went wrong. Please try again or contact us on WhatsApp.", "error");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Enquiry";
+    }
+
+    /* ===== Submit: GET request to Apps Script (opaque no-cors response) ===== */
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      setStatus("", "");
+
+      if (!validateForm()) {
+        setStatus("Please correct the highlighted fields.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      const url = CONFIG.SCRIPT_URL + "?" + new URLSearchParams({
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        phone: phoneInput.value.trim()
+      });
+
+      fetch(url, {
+        method: "GET",
+        mode: "no-cors"
+      })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
